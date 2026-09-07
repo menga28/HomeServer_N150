@@ -33,8 +33,25 @@ sensor:
     value_template: "{{ value }}"
     scan_interval: 1800
 
+command_line:
+  - binary_sensor:
+      name: Fisso Online
+      command: "ping -c 1 -W 1 192.168.3.18 > /dev/null 2>&1 && echo on || echo off"
+      payload_on: "on"
+      payload_off: "off"
+      scan_interval: 30
+
 template:
   - binary_sensor:
       - name: "Connessione Internet"
         device_class: connectivity
         state: "{{ states('sensor.ip_pubblico') not in ['unknown', 'unavailable', 'none', ''] }}"
+  - sensor:
+      - name: "Consumo Totale Camera"
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        state: >
+          {{ (states('sensor.shellyplugmg3_9070695046c0_potenza') | float(0))
+           + (states('sensor.shellyplugmg3_70af09e1c198_potenza') | float(0))
+           + (states('sensor.shellyplugmg3_70af09e4fd24_potenza') | float(0)) }}
