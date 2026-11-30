@@ -33,6 +33,44 @@ sensor:
     value_template: "{{ value }}"
     scan_interval: 1800
 
+rest:
+  - resource: http://192.168.3.202/api/system/info
+    scan_interval: 60
+    sensor:
+      - name: "Miner 1 Best Diff"
+        value_template: "{{ value_json.bestDiff }}"
+      - name: "Miner 1 Difficolta Rete"
+        value_template: "{{ value_json.networkDifficulty }}"
+      - name: "Miner 1 Hashrate"
+        value_template: "{{ (value_json.hashRate / 1000) | round(2) }}"
+        unit_of_measurement: "TH/s"
+      - name: "Miner 1 Temperatura"
+        value_template: "{{ value_json.temp | round(2) }}"
+        device_class: temperature
+        unit_of_measurement: "°C"
+      - name: "Miner 1 Potenza"
+        value_template: "{{ value_json.power | round(2) }}"
+        device_class: power
+        unit_of_measurement: "W"
+  - resource: http://192.168.3.222/api/system/info
+    scan_interval: 60
+    sensor:
+      - name: "Miner 2 Best Diff"
+        value_template: "{{ value_json.bestDiff }}"
+      - name: "Miner 2 Difficolta Rete"
+        value_template: "{{ value_json.networkDifficulty }}"
+      - name: "Miner 2 Hashrate"
+        value_template: "{{ (value_json.hashRate / 1000) | round(2) }}"
+        unit_of_measurement: "TH/s"
+      - name: "Miner 2 Temperatura"
+        value_template: "{{ value_json.temp | round(2) }}"
+        device_class: temperature
+        unit_of_measurement: "°C"
+      - name: "Miner 2 Potenza"
+        value_template: "{{ value_json.power | round(2) }}"
+        device_class: power
+        unit_of_measurement: "W"
+
 command_line:
   - binary_sensor:
       name: Fisso Online
@@ -53,5 +91,21 @@ template:
         state_class: measurement
         state: >
           {{ (states('sensor.shellyplugmg3_9070695046c0_potenza') | float(0))
-           + (states('sensor.shellyplugmg3_70af09e1c198_potenza') | float(0))
-           + (states('sensor.shellyplugmg3_70af09e4fd24_potenza') | float(0)) }}
+           + (states('sensor.shellyplugmg3_70af09e1c198_potenza') | float(0)) }}
+      - name: "Consumo Totale Camera Energia"
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total
+        availability: >
+          {{ ['sensor.shellyplugmg3_9070695046c0_energia',
+              'sensor.shellyplugmg3_70af09e1c198_energia']
+             | map('states') | select('in', ['unknown', 'unavailable']) | list | count == 0 }}
+        state: >
+          {{ (states('sensor.shellyplugmg3_9070695046c0_energia') | float(0))
+           + (states('sensor.shellyplugmg3_70af09e1c198_energia') | float(0)) }}
+      - name: "Miner 1 Rapporto Best Diff"
+        state: >
+          {{ (states('sensor.miner_1_best_diff') | float(0)) / (states('sensor.miner_1_difficolta_rete') | float(1)) }}
+      - name: "Miner 2 Rapporto Best Diff"
+        state: >
+          {{ (states('sensor.miner_2_best_diff') | float(0)) / (states('sensor.miner_2_difficolta_rete') | float(1)) }}

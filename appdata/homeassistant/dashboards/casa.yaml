@@ -4,348 +4,369 @@ views:
     path: casa
     icon: mdi:home-heart
     type: sections
+    max_columns: 4
     sections:
+      # 1 - Luci
       - type: grid
         cards:
-          - type: heading
-            heading: Luci - Camera da letto
+          - type: custom:m3-heading-card
+            title: Luci - Camera da letto
             icon: mdi:lightbulb-group
 
-          - type: tile
-            entity: script.cozy_light_camera_da_letto
-            name: Cozy Light
-            icon: mdi:weather-night
-            grid_options:
-              columns: 6
-              rows: 2
+          - type: custom:m3-chip-buttons-card
+            justify: space-between
+            buttons:
+              - entity: script.cozy_light_camera_da_letto
+                name: Cozy Light
+                icon: mdi:weather-night
+              - entity: script.spegni_camera_da_letto
+                name: Spegni tutto
+                icon: mdi:lightbulb-group-off
+              - entity: script.accendi_camera_da_letto
+                name: Accendi tutto
+                icon: mdi:lightbulb-group
 
-          - type: tile
-            entity: script.spegni_camera_da_letto
-            name: Spegni tutto
-            icon: mdi:lightbulb-group-off
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
+          - type: custom:m3-light-card
             entity: light.yeelink_de_313037363_color2_s_2_light
-            name: Lampadina
-            features:
-              - type: light-brightness
-              - type: light-color-temp
-            grid_options:
-              columns: 6
-              rows: 3
+            name: Luce comodino
 
-          - type: tile
+          - type: custom:m3-light-card
             entity: light.yeelink_de_113252899_lamp1_s_2_light
             name: Lampada da scrivania
-            features:
-              - type: light-brightness
-              - type: light-color-temp
-            grid_options:
-              columns: 6
-              rows: 3
 
-          - type: tile
+          - type: custom:m3-light-card
             entity: light.controller_rgb_5c45b5
             name: Controller RGB
-            features:
-              - type: light-brightness
-            grid_options:
-              columns: 6
-              rows: 3
 
-          - type: tile
-            entity: script.accendi_camera_da_letto
-            name: Accendi tutto
-            icon: mdi:lightbulb-group
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
+          - type: custom:m3-button-card
             entity: switch.camera_letto_sonoff_100104a286
             name: Luce principale
             tap_action:
               action: toggle
             grid_options:
               columns: 12
-              rows: 3
 
+      # 2 - Meteo, esterno, bagno
       - type: grid
         cards:
-          - type: heading
-            heading: Meteo
+          - type: custom:m3-heading-card
+            title: Meteo
             icon: mdi:weather-partly-cloudy
 
-          - type: weather-forecast
+          - type: custom:m3-weather-card
             entity: weather.forecast_casa
-            forecast_type: daily
-            grid_options:
-              columns: 12
-              rows: 4
+            hours: 12
+            days: 5
 
+          - type: custom:m3-heading-card
+            title: Temperature
+            icon: mdi:thermometer
+
+          - type: custom:m3-status-card
+            title: Esterno
+            items:
+              - entity: sensor.camera_da_letto_termometro_esterno_temperatura
+                name: Temperatura
+                trend: true
+              - entity: sensor.camera_da_letto_termometro_esterno_umidita
+                name: Umidità
+              - entity: sensor.camera_da_letto_termometro_esterno_batteria
+                name: Batteria
+                icon: mdi:battery
+
+          - type: custom:m3-status-card
+            title: Camera
+            items:
+              - entity: sensor.camera_da_letto_temperatura_camera_temperatura
+                name: Temperatura
+                trend: true
+              - entity: sensor.camera_da_letto_temperatura_camera_umidita
+                name: Umidità
+              - entity: sensor.camera_da_letto_temperatura_camera_batteria
+                name: Batteria
+                icon: mdi:battery
+
+          - type: custom:m3-status-card
+            title: Salotto
+            items:
+              - entity: sensor.soggiorno_termometro_salotto_temperatura
+                name: Temperatura
+                trend: true
+              - entity: sensor.soggiorno_termometro_salotto_umidita
+                name: Umidità
+              - entity: sensor.soggiorno_termometro_salotto_batteria
+                name: Batteria
+                icon: mdi:battery
+
+          - type: custom:m3-heading-card
+            title: Bagno
+            icon: mdi:shower
+
+          - type: custom:m3-status-card
+            items:
+              - entity: sensor.mi_smart_scale_4a18_weight
+                name: Peso
+                icon: mdi:scale-bathroom
+                trend: true
+
+      # 3 - Rete + andamento temperature
       - type: grid
         cards:
-          - type: heading
-            heading: Rete
+          - type: custom:m3-heading-card
+            title: Rete
             icon: mdi:router-wireless
 
-          - type: tile
-            entity: binary_sensor.connessione_internet
-            name: Stato WAN
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
-            entity: sensor.ip_pubblico
-            name: IP pubblico
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
-            entity: sensor.wireless_router_velocita_di_scaricamento
-            name: Velocità download
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
-            entity: sensor.wireless_router_velocita_di_caricamento
-            name: Velocità upload
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
-            entity: binary_sensor.fisso_online
-            name: Fisso Online
-            icon: mdi:desktop-tower
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: history-graph
-            title: Storico accensioni fisso
-            entities:
+          - type: custom:m3-status-card
+            items:
+              - entity: binary_sensor.connessione_internet
+                name: Stato WAN
+                icon: mdi:wan
+              - entity: sensor.ip_pubblico
+                name: IP pubblico
+                icon: mdi:ip-network
+              - entity: sensor.wireless_router_velocita_di_scaricamento
+                name: Download
+                icon: mdi:download
+              - entity: sensor.wireless_router_velocita_di_caricamento
+                name: Upload
+                icon: mdi:upload
               - entity: binary_sensor.fisso_online
-            hours_to_show: 48
-            grid_options:
-              columns: 12
-              rows: 4
+                name: Fisso Online
+                icon: mdi:desktop-tower
 
+          - type: custom:m3-detail-card
+            entity: binary_sensor.fisso_online
+            name: Storico accensioni fisso
+            range: 7d
+
+          - type: custom:m3-heading-card
+            title: Temperature a confronto
+            icon: mdi:chart-line
+
+          - type: custom:m3-multi-graph-card
+            device_class: temperature
+            name: Camera, salotto ed esterno
+            summary: entity
+            summary_entity: sensor.camera_da_letto_temperatura_camera_temperatura
+            summary_name: Camera
+            entities:
+              - entity: sensor.camera_da_letto_temperatura_camera_temperatura
+                name: Camera
+              - entity: sensor.soggiorno_termometro_salotto_temperatura
+                name: Salotto
+              - entity: sensor.camera_da_letto_termometro_esterno_temperatura
+                name: Esterno
+
+      # 4 - Servizi + videocamera
       - type: grid
         cards:
-          - type: heading
-            heading: Servizi
+          - type: custom:m3-heading-card
+            title: Servizi
             icon: mdi:server
 
-          - type: tile
-            entity: sensor.qbittorrent_download_speed
-            name: Download qBittorrent
-            grid_options:
-              columns: 6
-              rows: 2
+          - type: custom:m3-status-card
+            title: qBittorrent
+            items:
+              - entity: sensor.qbittorrent_download_speed
+                name: Download
+              - entity: sensor.qbittorrent_upload_speed
+                name: Upload
+              - entity: sensor.qbittorrent_active_torrents
+                name: Torrent attivi
 
-          - type: tile
-            entity: sensor.qbittorrent_upload_speed
-            name: Upload qBittorrent
-            grid_options:
-              columns: 6
-              rows: 2
+          - type: custom:m3-status-card
+            title: Media server
+            items:
+              - entity: binary_sensor.radarr_salute
+                name: Salute Radarr
+              - entity: sensor.radarr_disk_space_movies
+                name: Spazio disco Film
+              - entity: sensor.sonarr_in_arrivo
+                name: Sonarr - In arrivo
+              - entity: sensor.minipc_active_clients
+                name: Jellyfin - Client attivi
 
-          - type: tile
-            entity: sensor.qbittorrent_active_torrents
-            name: Torrent attivi
-            grid_options:
-              columns: 6
-              rows: 2
+          - type: custom:m3-status-card
+            title: Tailscale
+            items:
+              - entity: binary_sensor.home_server_cliente
+                name: Server
+              - entity: binary_sensor.iphone_13_cliente
+                name: iPhone
 
-          - type: tile
-            entity: binary_sensor.radarr_salute
-            name: Salute Radarr
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
-            entity: sensor.radarr_disk_space_movies
-            name: Spazio disco Film
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
-            entity: sensor.sonarr_in_arrivo
-            name: Sonarr - In arrivo
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
-            entity: sensor.minipc_active_clients
-            name: Jellyfin - Client attivi
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
-            entity: binary_sensor.home_server_cliente
-            name: Tailscale - Server
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
-            entity: binary_sensor.iphone_13_cliente
-            name: Tailscale - iPhone
-            grid_options:
-              columns: 6
-              rows: 2
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Prese Shelly
-            icon: mdi:power-socket-eu
-
-          - type: tile
-            entity: sensor.consumo_totale_camera
-            name: Consumo Totale Camera
-            grid_options:
-              columns: 12
-              rows: 2
-
-          - type: tile
-            entity: switch.shellyplugmg3_9070695046c0
-            name: Presa Scrivania
-            tap_action:
-              action: none
-            icon_tap_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
-            entity: sensor.shellyplugmg3_9070695046c0_potenza
-            name: Consumo Scrivania
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
-            entity: switch.shellyplugmg3_70af09e1c198
-            name: Presa Letto
-            tap_action:
-              action: none
-            icon_tap_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
-            entity: sensor.shellyplugmg3_70af09e1c198_potenza
-            name: Consumo Letto
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
-            entity: switch.shellyplugmg3_70af09e4fd24
-            name: Presa Acquario
-            tap_action:
-              action: none
-            icon_tap_action:
-              action: none
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
-            entity: sensor.shellyplugmg3_70af09e4fd24_potenza
-            name: Consumo Acquario
-            grid_options:
-              columns: 6
-              rows: 2
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Videocamera
+          - type: custom:m3-heading-card
+            title: Videocamera
             icon: mdi:cctv
 
-          - type: tile
-            entity: switch.chuangmi_de_371050501_029a02_on_p_2_1
-            name: Videocamera
-            grid_options:
-              columns: 6
-              rows: 2
+          - type: custom:m3-chip-buttons-card
+            wrap: true
+            buttons:
+              - entity: switch.chuangmi_de_371050501_029a02_on_p_2_1
+                name: Videocamera
+              - entity: switch.chuangmi_de_371050501_029a02_motion_detection_p_5_1
+                name: Movimento
+              - entity: light.chuangmi_de_371050501_029a02_s_3_indicator_light
+                name: Indicatore
 
-          - type: tile
-            entity: switch.chuangmi_de_371050501_029a02_motion_detection_p_5_1
-            name: Rilevamento movimento
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
-            entity: light.chuangmi_de_371050501_029a02_s_3_indicator_light
-            name: Indicatore
-            grid_options:
-              columns: 6
-              rows: 2
-
-          - type: tile
+          - type: custom:m3-media-card
             entity: media_player.camera_michele
             name: Camera Michele
-            grid_options:
-              columns: 6
-              rows: 2
+            playing_layout: compact
 
+      # 5 - Miner + disponibilità dispositivi
       - type: grid
         cards:
-          - type: heading
-            heading: Bagno
-            icon: mdi:shower
-          - type: tile
-            entity: sensor.mi_smart_scale_4a18_weight
-            name: Peso
-            grid_options:
-              columns: 6
-              rows: 2
+          - type: custom:m3-heading-card
+            title: Miner Bitcoin
+            icon: mdi:pickaxe
 
+          - type: custom:m3-status-card
+            title: Miner 1
+            items:
+              - entity: sensor.miner_1_hashrate
+                name: Hashrate
+              - entity: sensor.miner_1_temperatura
+                name: Temperatura
+              - entity: sensor.miner_1_potenza
+                name: Potenza
+
+          - type: custom:m3-status-card
+            title: Miner 2
+            items:
+              - entity: sensor.miner_2_hashrate
+                name: Hashrate
+              - entity: sensor.miner_2_temperatura
+                name: Temperatura
+              - entity: sensor.miner_2_potenza
+                name: Potenza
+
+          - type: custom:m3-status-card
+            title: Best Diff (1 = blocco vinto)
+            items:
+              - entity: sensor.miner_1_rapporto_best_diff
+                name: Miner 1
+                icon: mdi:trophy-outline
+                decimals: 7
+                secondary: sensor.miner_1_best_diff
+              - entity: sensor.miner_2_rapporto_best_diff
+                name: Miner 2
+                icon: mdi:trophy-outline
+                decimals: 7
+                secondary: sensor.miner_2_best_diff
+
+          - type: custom:m3-heading-card
+            title: Dispositivi offline
+            icon: mdi:wifi-off
+
+          - type: custom:m3-availability-card
+
+      # 6 - Prese Shelly + batterie
       - type: grid
         cards:
-          - type: heading
-            heading: Esterno
-            icon: mdi:weather-partly-cloudy
-          - type: tile
-            entity: sensor.miaomiaoc_de_blt_4_1hrb35hjtgg00_t2_temperature_p_2_1
-            name: Temperatura esterna
-            grid_options:
-              columns: 6
-              rows: 2
-          - type: tile
-            entity: sensor.miaomiaoc_de_blt_4_1hrb35hjtgg00_t2_relative_humidity_p_2_2
-            name: Umidità esterna
-            grid_options:
-              columns: 6
-              rows: 2
+          - type: custom:m3-heading-card
+            title: Prese Shelly
+            icon: mdi:power-socket-eu
 
-          - type: tile
-            entity: sensor.miaomiaoc_de_blt_4_1f3pjqi2sgk00_t2_temperature_p_2_1
-            name: Temperatura camera
+          - type: custom:m3-status-card
+            items:
+              - entity: sensor.consumo_totale_camera
+                name: Consumo Totale Camera
+
+          - type: custom:m3-power-list-card
+            name: Prese Shelly
+            sort: config
+            entities:
+              - entity: sensor.shellyplugmg3_9070695046c0_potenza
+                name: Scrivania
+              - entity: sensor.shellyplugmg3_70af09e1c198_potenza
+                name: Letto
+              - entity: sensor.shellyplugmg3_70af09e4fd24_potenza
+                name: Acquario
+
+          # Nessuna azione al tocco, come in Casa: la presa Scrivania alimenta il miner
+          - type: custom:m3-chip-buttons-card
+            wrap: true
+            buttons:
+              - entity: switch.shellyplugmg3_9070695046c0
+                name: Scrivania
+                tap_action:
+                  action: none
+              - entity: switch.shellyplugmg3_70af09e1c198
+                name: Letto
+                tap_action:
+                  action: none
+              - entity: switch.shellyplugmg3_70af09e4fd24
+                name: Acquario
+                tap_action:
+                  action: none
+
+          - type: custom:m3-heading-card
+            title: Batterie
+            icon: mdi:battery
+
+          - type: custom:m3-battery-card
+            auto_discover: true
+            exclude_entities:
+              - sensor.miaomiaoc_de_blt_4_1f3pjqi2sgk00_t2_battery_level_p_3_1
+              - sensor.miaomiaoc_de_blt_4_1hrb35hjtgg00_t2_battery_level_p_3_1
+
+      # 6b - Potenza totale (watt)
+      - type: grid
+        cards:
+          - type: custom:m3-heading-card
+            title: Potenza totale
+            icon: mdi:flash
+
+          - type: custom:m3-detail-card
+            entity: sensor.consumo_totale_camera
+            name: Totale camera (Scrivania + Letto)
+            range: 24h
+
+      # 7 - Consumi mensili per presa
+      - type: grid
+        cards:
+          - type: custom:m3-heading-card
+            title: Consumi mensili
+            icon: mdi:chart-bar
+
+          - type: custom:m3-energy-card
+            entity: sensor.shellyplugmg3_9070695046c0_energia
+            statistic_type: change
+            period: month
+            months: 6
+            name: Scrivania - kWh al mese
+
+          - type: custom:m3-energy-card
+            entity: sensor.shellyplugmg3_70af09e1c198_energia
+            statistic_type: change
+            period: month
+            months: 6
+            name: Letto - kWh al mese
+
+          - type: custom:m3-energy-card
+            entity: sensor.shellyplugmg3_70af09e4fd24_energia
+            statistic_type: change
+            period: month
+            months: 6
+            name: Acquario - kWh al mese
+
+      # 8 - Presenza (log casa / fuori casa dal telefono)
+      - type: grid
+        cards:
+          - type: custom:m3-heading-card
+            title: Presenza
+            icon: mdi:home-account
+
+          - type: custom:m3-status-card
+            items:
+              - entity: person.casamichele
+                name: Michele
+                icon: mdi:account
+
+          - type: logbook
+            target:
+              entity_id: person.casamichele
+            hours_to_show: 168
             grid_options:
-              columns: 6
-              rows: 2
-          - type: tile
-            entity: sensor.miaomiaoc_de_blt_4_1f3pjqi2sgk00_t2_relative_humidity_p_2_2
-            name: Umidità camera
-            grid_options:
-              columns: 6
-              rows: 2
+              columns: 12
+              rows: 8
