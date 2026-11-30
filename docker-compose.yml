@@ -164,6 +164,7 @@ services:
     environment:
       - PUID=${PUID}
       - PGID=${PGID}
+      - DOCKER_MODS=linuxserver/mods:jellyfin-opencl-intel # runtime OpenCL per tone mapping HDR/Dolby Vision su GPU Intel
     volumes:
       - ${CONFIG_PATH}/jellyfin:/config
       - ${MEDIA_PATH}/Media:/media
@@ -267,9 +268,12 @@ services:
   # ==========================================
 
   tailscale:
-    image: tailscale/tailscale:latest
+    build: ./docker/tailscale   # immagine con openssh-client (per tailscale ssh negli script)
+    image: homeserver-tailscale:latest
     container_name: tailscale
     hostname: home-server
+    labels:
+      - com.centurylink.watchtower.enable=false   # immagine locale: aggiornare con docker compose build --pull tailscale
     environment:
       - TS_AUTHKEY=${TAILSCALE_AUTH_KEY}
       - TS_STATE_DIR=/var/lib/tailscale
@@ -404,7 +408,7 @@ services:
     depends_on:
       - immich_redis
       - immich_postgres
-    restart: "no" # profilo media: mai riavviato da Docker, solo da homeserver-media.service (evita bind mount stale se l'HDD manca)
+    restart: "no" # disattivato manualmente (profilo immich-disabled): mai riavviato da Docker né da homeserver-media.service
     networks:
       - immich
 

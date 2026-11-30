@@ -43,7 +43,7 @@ systemctl status homeserver-media.service
 ### Boot resilience (HDD esterno spento)
 I servizi sono divisi in due profili Docker Compose:
 - **core** (nessun profilo): si avvia sempre al boot — tailscale, portainer, homepage, beszel, homeassistant, immich DB/Redis/ML, stirling-pdf, it-tools, watchtower
-- **media** (`profiles: ["media"]`): si avvia solo quando `/mnt/hdd_esterno` è montato — jellyfin, qbittorrent, radarr, sonarr, filebrowser, immich-server
+- **media** (`profiles: ["media"]`): si avvia solo quando `/mnt/hdd_esterno` è montato — jellyfin, qbittorrent, radarr, sonarr, filebrowser (immich è disattivato: profilo immich-disabled)
 
 Al boot, `homeserver.service` avvia solo i core. `homeserver-media.service` parte automaticamente quando il mount unit `mnt-hdd_esterno.mount` si attiva (HDD connesso), ricreando sempre i container (`--force-recreate`) così il bind mount su `${MEDIA_PATH}` è sempre fresco. Se l'HDD viene rimosso, i container media si fermano automaticamente (BindsTo).
 
