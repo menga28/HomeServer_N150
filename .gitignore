@@ -99,4 +99,4 @@ appdata/homeassistant/.cache/
 # File di runtime/lock, non configurazione
 appdata/homeassistant/.HA_VERSION
 appdata/homeassistant/.ha_run.lock
-appdata/homeassistant/home-assistant.log.*
+appdata/homeassistant/home-assistant.log.**.bak-*
